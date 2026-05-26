@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FreshSmart - My Fridge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#bcbec0",
+                    "surface-container-low": "#eff4ff",
+                    "secondary-container": "#fd933d",
+                    "surface-bright": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-fixed-dim": "#c4c7c9",
+                    "primary-fixed-dim": "#3cddc7",
+                    "on-primary-fixed": "#00201c",
+                    "on-secondary-container": "#693300",
+                    "on-error-container": "#93000a",
+                    "outline": "#6b7a76",
+                    "tertiary": "#5c5f61",
+                    "outline-variant": "#bacac5",
+                    "on-tertiary-fixed-variant": "#444749",
+                    "surface-tint": "#006b5f",
+                    "on-tertiary-fixed": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#2dd4bf",
+                    "on-surface": "#0d1c2e",
+                    "tertiary-fixed": "#e0e3e5",
+                    "on-secondary-fixed-variant": "#713700",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#944a00",
+                    "on-surface-variant": "#3c4a46",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-primary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container": "#e6eeff",
+                    "surface": "#f8f9ff",
+                    "secondary-fixed": "#ffdcc5",
+                    "on-primary-fixed-variant": "#005047",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-highest": "#d5e3fc",
+                    "primary-fixed": "#62fae3",
+                    "primary": "#006b5f",
+                    "on-primary-container": "#00574d",
+                    "inverse-surface": "#233144",
+                    "surface-variant": "#d5e3fc",
+                    "on-error": "#ffffff",
+                    "on-background": "#0d1c2e",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#ccdbf3",
+                    "on-tertiary-container": "#4a4d4f",
+                    "secondary-fixed-dim": "#ffb783",
+                    "inverse-primary": "#3cddc7",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed": "#301400"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "lg": "24px",
+                    "sm": "12px",
+                    "xl": "32px",
+                    "gutter-mobile": "12px",
+                    "md": "16px",
+                    "base": "4px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "title-md": ["Montserrat"],
+                    "label-bold": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Montserrat"],
+                    "headline-lg-mobile": ["Montserrat"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Montserrat"],
+                    "label-sm": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            background: rgba(248, 249, 255, 0.85);
+        }
+        .inventory-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .inventory-card:active {
+            transform: scale(0.98);
+        }
+        .custom-checkbox:checked + label .check-icon {
+            opacity: 1;
+        }
+        @keyframes fab-pop {
+            0% { transform: scale(0.8) translateY(20px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .fab-animation {
+            animation: fab-pop 0.3s forwards;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-0 w-full z-40 glass-header">
+<div class="flex justify-between items-center w-full px-margin-mobile py-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="temp_preferences_custom">temp_preferences_custom</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">FreshSmart</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a cheerful person in a bright, modern kitchen setting. The lighting is soft and natural, reflecting a clean, high-end minimalist aesthetic with a soft-focus background of white cabinetry and fresh greenery. The individual has a friendly expression, embodying a lifestyle of health and organized living." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp1wR-lJumZ6Uon73qMqJboZN_j36T1tydpnLz0SDtHCeoP5FZGhfbljm1iIaDpz_cS8ULQp37bsvd5Y93qIJe7PjjDImYyrGGJQjAeST1ukEomKrPTK7H-eFEbygul3Cubs8_KWS6uskmVIcMHfF7I9AEV5zBPFEa_TeHW30AZt3iUX1GeBeTt7l-zUEk903-98E1eU7aMUxNFsgyRfLgke5ln7Lzs17G5asDx1SMl0bhJtyonhEStHIjue1bVw9iqh3FJbqVNhpo"/>
+</div>
+</div>
+<!-- Search & Filters -->
+<div class="px-margin-mobile pb-md space-y-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md" placeholder="Search your fridge..." type="text"/>
+</div>
+<div class="flex gap-xs overflow-x-auto no-scrollbar pb-xs">
+<button class="px-md py-xs bg-primary text-on-primary rounded-full font-label-bold text-label-bold whitespace-nowrap">All</button>
+<button class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full font-label-bold text-label-bold whitespace-nowrap hover:bg-primary-container transition-colors">Meat</button>
+<button class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full font-label-bold text-label-bold whitespace-nowrap hover:bg-primary-container transition-colors">Veggie</button>
+<button class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full font-label-bold text-label-bold whitespace-nowrap hover:bg-primary-container transition-colors">Dairy</button>
+<button class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full font-label-bold text-label-bold whitespace-nowrap hover:bg-primary-container transition-colors">Fruits</button>
+</div>
+</div>
+</header>
+<main class="pt-48 px-margin-mobile space-y-sm">
+<!-- AI Insight Chip -->
+<div class="flex items-center gap-xs bg-secondary-container/10 p-sm rounded-xl border border-secondary-container/20">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="auto_awesome">auto_awesome</span>
+<p class="text-label-sm font-label-sm text-on-secondary-container">3 items expiring soon. Let's make a stir-fry!</p>
+</div>
+<!-- Ingredient List -->
+<div class="space-y-sm" id="ingredient-list">
+<!-- Item 1: Expiring Soon (Red) -->
+<div class="inventory-card flex items-center p-sm bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border-l-4 border-error">
+<div class="relative mr-md">
+<input class="hidden custom-checkbox ingredient-checkbox" id="item-1" onchange="toggleFAB()" type="checkbox"/>
+<label class="w-6 h-6 border-2 border-outline-variant rounded-md flex items-center justify-center cursor-pointer bg-white" for="item-1">
+<span class="material-symbols-outlined text-primary text-sm opacity-0 check-icon transition-opacity" data-icon="check" data-weight="fill">check</span>
+</label>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden mr-md">
+<img alt="Spinach" class="w-full h-full object-cover" data-alt="A macro shot of vibrant, fresh green baby spinach leaves with tiny water droplets, presented against a clean white background. The lighting is crisp and even, highlighting the organic texture and healthy quality of the greens, fitting a modern smart-kitchen aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbCylAakn_OcuMsAyTjULWoA0PIzhs0DuItJoobrD1n-l8xivCPPLvM3Je-YFLrrtyryhD6ROWHhHdxxdzs5CdgB2UiOQz6YaaLvSYrQaq6nOmd0dGCLE93d-cV-_7TD67uIc3X7AYzQ8umyr70B5NLC-5AqD61KkmB8m9xvlXAY3SAFcYNjjMBW9pAxojFtFi8yQ_9MfjFCOGey1lLo1sjQus8L7ex70MKWtqh201c9pq0Sx1CWZWZKMgup0UYlTkKBI7LrCG-R6O"/>
+</div>
+<div class="flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Baby Spinach</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">250g ??Crisper Drawer</p>
+</div>
+<div class="text-right">
+<span class="px-xs py-1 bg-error-container text-on-error-container rounded-full text-[10px] font-bold">2 DAYS LEFT</span>
+</div>
+</div>
+<!-- Item 2: Expiring Moderate (Yellow) -->
+<div class="inventory-card flex items-center p-sm bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border-l-4 border-secondary">
+<div class="relative mr-md">
+<input class="hidden custom-checkbox ingredient-checkbox" id="item-2" onchange="toggleFAB()" type="checkbox"/>
+<label class="w-6 h-6 border-2 border-outline-variant rounded-md flex items-center justify-center cursor-pointer bg-white" for="item-2">
+<span class="material-symbols-outlined text-primary text-sm opacity-0 check-icon transition-opacity" data-icon="check" data-weight="fill">check</span>
+</label>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden mr-md">
+<img alt="Chicken Breast" class="w-full h-full object-cover" data-alt="Fresh, high-quality raw chicken breast portions neatly arranged on a minimalist slate surface. The lighting is soft and neutral, emphasizing cleanliness and freshness. The scene is bright and professional, suggesting a well-organized, high-end food storage environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkp54jju7xgi5muGsbUeBJX4rfomPDZEGo_wvmsKtIaCoUzLCNKKb5x_qOqO33n3XNLtC0hq5tC1UKWekl3sMXSP6JTgOjaikH-KnWq_xbueaX26FJuD3IosGROgoQE1EsfU_rtQC1VpzhEKnQ6T8ym2WfRuCPO_RcxazIJWfOPUxgimFxIOiPTwBVnszHTHu_FoVnm2fzNL3XoKnjEovwQ9H1KrDG_a7P_uI1y-KiAJWA8OnLz8N7NcH8uovEqLG1Wc3L0TyWW62m"/>
+</div>
+<div class="flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Chicken Breast</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">500g ??Top Shelf</p>
+</div>
+<div class="text-right">
+<span class="px-xs py-1 bg-secondary-fixed text-on-secondary-fixed-variant rounded-full text-[10px] font-bold">5 DAYS LEFT</span>
+</div>
+</div>
+<!-- Item 3: Fresh (Green) -->
+<div class="inventory-card flex items-center p-sm bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border-l-4 border-primary">
+<div class="relative mr-md">
+<input class="hidden custom-checkbox ingredient-checkbox" id="item-3" onchange="toggleFAB()" type="checkbox"/>
+<label class="w-6 h-6 border-2 border-outline-variant rounded-md flex items-center justify-center cursor-pointer bg-white" for="item-3">
+<span class="material-symbols-outlined text-primary text-sm opacity-0 check-icon transition-opacity" data-icon="check" data-weight="fill">check</span>
+</label>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden mr-md">
+<img alt="Whole Milk" class="w-full h-full object-cover" data-alt="A sleek, modern glass bottle of fresh milk with condensation on the outside, placed in a bright, clean refrigerator environment. The aesthetic is pure and airy, with soft white lighting and subtle blue-toned shadows, evoking a sense of pristine organization and freshness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5hp1W7BwUN-a-lzScaYZlzDwgzXQS7zCC6eDNTHu7ldNnNap8MK4ClwsM2r0Cq5jfmQ5yDqtEa5ZndBDCTWVoIyAYJC99aOMc1QAdpI0J-wzHuWr3Vm2GOAXFRxZw1_zK9X4hKH6H5sRg2ixWPCQxVSIPm-XpH9z7PAJGQmzskUn9ZWjNvY1ymvJGiZNwTYWsDaRUBKtRyyhE1-CkF2LjVfDMDhliUasgmTb3S-yql1c7JuJ35tIsEt3Fe1TyWw_DOHqXchWNeZ_t"/>
+</div>
+<div class="flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Whole Milk</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">1L ??Door</p>
+</div>
+<div class="text-right">
+<span class="px-xs py-1 bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold">12 DAYS LEFT</span>
+</div>
+</div>
+<!-- Item 4: Fresh (Green) -->
+<div class="inventory-card flex items-center p-sm bg-surface-container-lowest rounded-xl shadow-[0_4_20px_0_rgba(0,0,0,0.05)] border-l-4 border-primary">
+<div class="relative mr-md">
+<input class="hidden custom-checkbox ingredient-checkbox" id="item-4" onchange="toggleFAB()" type="checkbox"/>
+<label class="w-6 h-6 border-2 border-outline-variant rounded-md flex items-center justify-center cursor-pointer bg-white" for="item-4">
+<span class="material-symbols-outlined text-primary text-sm opacity-0 check-icon transition-opacity" data-icon="check" data-weight="fill">check</span>
+</label>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden mr-md">
+<img alt="Cheddar Cheese" class="w-full h-full object-cover" data-alt="A block of artisanal sharp cheddar cheese with a rich golden hue, sliced neatly on a clean white ceramic plate. The lighting is warm and inviting yet remains within a minimalist, high-key palette. The image conveys quality and sensory appeal in a structured food management context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUk9mxy_IasCVDOPc1zKXJpRuZc5UJkgV3O55sYr7mP5rj8FcSVOL5vgWYBjHP1ze9n7L5uTTqlcAAInGw0imlZ5UeiF1U3ytGrq8QTes3wDZumWKDQruCSFQJ81OD9W--j0KfrjnKD98eQJvqWtFdRVgnHB0VNc8fImDxv_zLjeeCmt0iR_X-zgpSF2kocdBGQt1ILn_smnvafSjQPrBVFtw6r7N0semxKGkrLlUj06G6ziiu5iEW2f4DntLZlbDXj2J3ySeU3ZLI"/>
+</div>
+<div class="flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Cheddar Cheese</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">200g ??Middle Shelf</p>
+</div>
+<div class="text-right">
+<span class="px-xs py-1 bg-primary-container text-on-primary-container rounded-full text-[10px] font-bold">18 DAYS LEFT</span>
+</div>
+</div>
+<!-- Item 5: Expiring Soon (Red) -->
+<div class="inventory-card flex items-center p-sm bg-surface-container-lowest rounded-xl shadow-[0_4px_20px_0_rgba(0,0,0,0.05)] border-l-4 border-error">
+<div class="relative mr-md">
+<input class="hidden custom-checkbox ingredient-checkbox" id="item-5" onchange="toggleFAB()" type="checkbox"/>
+<label class="w-6 h-6 border-2 border-outline-variant rounded-md flex items-center justify-center cursor-pointer bg-white" for="item-5">
+<span class="material-symbols-outlined text-primary text-sm opacity-0 check-icon transition-opacity" data-icon="check" data-weight="fill">check</span>
+</label>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden mr-md">
+<img alt="Greek Yogurt" class="w-full h-full object-cover" data-alt="A clean, minimalist tub of Greek yogurt shown in a bright kitchen lighting. The style is modern and clinical yet appetizing, with soft white tones and a touch of fresh blue, emphasizing purity and health-conscious food choices in a smart home environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCZxbG7u4TORgvydtCbrk96r12d7vRmK3KP1cMZQm5cCeoO-bY4IZFvhJNpNdiKFA-3uCttTlsC3zoPiGbIOVTG6reyYE5ousGESWZpVvzvRUCrO-N7_PHIAvETd_vAlGLY7zRuktvJXl_uzDwB-XShhsz_5wNt-cMWAnchuwq8TAiMcTGPJuVJlYToscsf7208LCq9XNtLaxH4QdT4cj_6nF9QyurRtXLoFvBxGk0eB2-pHbllBkCxli9wKRxWz2oLWXahAnOt7i8"/>
+</div>
+<div class="flex-1">
+<h3 class="font-title-md text-title-md text-on-surface">Greek Yogurt</h3>
+<p class="text-label-sm font-label-sm text-on-surface-variant">500g ??Top Shelf</p>
+</div>
+<div class="text-right">
+<span class="px-xs py-1 bg-error-container text-on-error-container rounded-full text-[10px] font-bold">1 DAY LEFT</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="hidden fixed bottom-24 right-margin-mobile z-50 flex items-center gap-xs px-lg py-md bg-primary text-on-primary rounded-full shadow-lg active:scale-95 transition-all fab-animation" id="ai-fab">
+<span class="material-symbols-outlined" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+<span class="font-label-bold text-label-bold uppercase tracking-wider">Get AI Recipe</span>
+</button>
+<!-- BottomNavBar Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-sm bg-surface-container-lowest shadow-[0_-4px_20px_0_rgba(0,0,0,0.05)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="index.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="scan.html">
+<span class="material-symbols-outlined" data-icon="document_scanner">document_scanner</span>
+<span class="font-label-sm text-label-sm">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-95 transition-all duration-200" href="fridge.html">
+<span class="material-symbols-outlined" data-icon="kitchen">kitchen</span>
+<span class="font-label-sm text-label-sm">Fridge</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-200" href="recipe.html">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-sm text-label-sm">Recipes</span>
+</a>
+</nav>
+<script>
+        function toggleFAB() {
+            const checkboxes = document.querySelectorAll('.ingredient-checkbox');
+            const fab = document.getElementById('ai-fab');
+            let anyChecked = false;
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    anyChecked = true;
+                    cb.closest('.inventory-card').classList.add('bg-primary-container/20');
+                    cb.closest('.inventory-card').classList.remove('bg-surface-container-lowest');
+                } else {
+                    cb.closest('.inventory-card').classList.remove('bg-primary-container/20');
+                    cb.closest('.inventory-card').classList.add('bg-surface-container-lowest');
+                }
+            });
+
+            if (anyChecked) {
+                fab.classList.remove('hidden');
+            } else {
+                fab.classList.add('hidden');
+            }
+        }
+
+        // Add visual feedback to cards on click
+        document.querySelectorAll('.inventory-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
+                    const checkbox = card.querySelector('input[type="checkbox"]');
+                    checkbox.checked = !checkbox.checked;
+                    toggleFAB();
+                }
+            });
+        });
+    </script>
+</body></html>
+

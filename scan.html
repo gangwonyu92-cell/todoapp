@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FreshSmart - Ingredient Scan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#bcbec0",
+                      "surface-container-low": "#eff4ff",
+                      "secondary-container": "#fd933d",
+                      "surface-bright": "#f8f9ff",
+                      "surface-container-high": "#dce9ff",
+                      "tertiary-fixed-dim": "#c4c7c9",
+                      "primary-fixed-dim": "#3cddc7",
+                      "on-primary-fixed": "#00201c",
+                      "on-secondary-container": "#693300",
+                      "on-error-container": "#93000a",
+                      "outline": "#6b7a76",
+                      "tertiary": "#5c5f61",
+                      "outline-variant": "#bacac5",
+                      "on-tertiary-fixed-variant": "#444749",
+                      "surface-tint": "#006b5f",
+                      "on-tertiary-fixed": "#191c1e",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#2dd4bf",
+                      "on-surface": "#0d1c2e",
+                      "tertiary-fixed": "#e0e3e5",
+                      "on-secondary-fixed-variant": "#713700",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary": "#944a00",
+                      "on-surface-variant": "#3c4a46",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-primary": "#ffffff",
+                      "error": "#ba1a1a",
+                      "surface-container": "#e6eeff",
+                      "surface": "#f8f9ff",
+                      "secondary-fixed": "#ffdcc5",
+                      "on-primary-fixed-variant": "#005047",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-highest": "#d5e3fc",
+                      "primary-fixed": "#62fae3",
+                      "primary": "#006b5f",
+                      "on-primary-container": "#00574d",
+                      "inverse-surface": "#233144",
+                      "surface-variant": "#d5e3fc",
+                      "on-error": "#ffffff",
+                      "on-background": "#0d1c2e",
+                      "on-secondary": "#ffffff",
+                      "surface-dim": "#ccdbf3",
+                      "on-tertiary-container": "#4a4d4f",
+                      "secondary-fixed-dim": "#ffb783",
+                      "inverse-primary": "#3cddc7",
+                      "background": "#f8f9ff",
+                      "on-secondary-fixed": "#301400"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "lg": "24px",
+                      "sm": "12px",
+                      "xl": "32px",
+                      "gutter-mobile": "12px",
+                      "md": "16px",
+                      "base": "4px",
+                      "margin-mobile": "20px"
+              },
+              "fontFamily": {
+                      "title-md": ["Montserrat"],
+                      "label-bold": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Montserrat"],
+                      "headline-lg-mobile": ["Montserrat"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-xl": ["Montserrat"],
+                      "label-sm": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "700"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        @keyframes scan {
+            0%, 100% { top: 10%; }
+            50% { top: 90%; }
+        }
+        
+        .scan-line {
+            animation: scan 3s ease-in-out infinite;
+        }
+
+        .ar-glow {
+            box-shadow: 0 0 15px rgba(45, 212, 191, 0.5);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-on-background h-screen w-screen overflow-hidden font-body-md text-on-surface select-none">
+<!-- Camera Viewport Layer -->
+<div class="fixed inset-0 z-0">
+<img alt="Camera view" class="w-full h-full object-cover" data-alt="A first-person high-angle camera view of a modern, white marble kitchen countertop scattered with fresh vegetables like red tomatoes, green bell peppers, and fresh herbs. The lighting is bright and airy with soft natural sunlight coming from the side. The overall aesthetic is clean, minimalist, and vibrant, emphasizing fresh ingredients in a smart kitchen environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVDNRgDQ_MWzsj91A1Me8B_vVUzDlie6lgmMCvEM_qdYZOQ2xI53_J5MyxKStrPfawQd9g9QoHl2FLS-VGsXDCwOZWMktu-ull6iyi7AnKjpCeGM8FNHhZBmKQ_Ygg6n5DDZ68GrGV7Mjr3JxL91OzjwGVhN5BwkrrSJGcBiBP5feE2uj6764_JG9s84rjzbkmoOD4ydHlalSYi_cdPBEn_tRILMVGAArkSrVzBfYkJBP5TaS2Vp6bCBLQckrFXf4XRnYe0-6qh8M3"/>
+<!-- AR Scanning Animation Overlay -->
+<div class="absolute inset-x-margin-mobile inset-y-xl border-2 border-primary-container/30 rounded-xl pointer-events-none">
+<div class="scan-line absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary-container to-transparent shadow-[0_0_15px_#2dd4bf]"></div>
+<!-- Corner Brackets -->
+<div class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary-container rounded-tl-lg"></div>
+<div class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary-container rounded-tr-lg"></div>
+<div class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary-container rounded-bl-lg"></div>
+<div class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary-container rounded-br-lg"></div>
+</div>
+</div>
+<!-- UI Interaction Layer -->
+<div class="relative z-10 flex flex-col h-full justify-between p-margin-mobile">
+<!-- Header: TopAppBar Content (Simplified for focused task) -->
+<div class="flex justify-between items-center w-full">
+<button class="w-12 h-12 flex items-center justify-center bg-white/20 backdrop-blur-md rounded-full text-white active:scale-95 transition-all" onclick="window.history.back()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<div class="glass-panel px-md py-xs rounded-full">
+<span class="text-white font-label-bold text-label-bold flex items-center gap-xs uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]" data-icon="sensors">sensors</span>
+                    Live Scanning
+                </span>
+</div>
+<button class="w-12 h-12 flex items-center justify-center bg-white/20 backdrop-blur-md rounded-full text-white active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="flash_on">flash_on</span>
+</button>
+</div>
+<!-- Detected Object Overlays (Dynamic AR Labels) -->
+<div class="absolute inset-0 pointer-events-none">
+<!-- Tomato Label -->
+<div class="absolute top-[35%] left-[25%] animate-pulse">
+<div class="relative">
+<div class="absolute -left-1 top-1/2 w-4 h-[1px] bg-primary-container"></div>
+<div class="glass-panel px-sm py-xs rounded-lg border-l-4 border-primary-container ar-glow">
+<p class="text-white font-label-bold text-label-bold">Tomato</p>
+<p class="text-primary-container font-label-sm text-label-sm">98% Match</p>
+</div>
+</div>
+</div>
+<!-- Bell Pepper Label -->
+<div class="absolute bottom-[40%] right-[30%] animate-pulse" style="animation-delay: 0.5s;">
+<div class="relative">
+<div class="absolute -left-1 top-1/2 w-4 h-[1px] bg-primary-container"></div>
+<div class="glass-panel px-sm py-xs rounded-lg border-l-4 border-primary-container ar-glow">
+<p class="text-white font-label-bold text-label-bold">Bell Pepper</p>
+<p class="text-primary-container font-label-sm text-label-sm">95% Match</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Controls -->
+<div class="flex flex-col items-center gap-lg">
+<!-- Detection Feedback Chip -->
+<div class="bg-secondary-container text-on-secondary-container px-md py-xs rounded-full flex items-center gap-xs shadow-lg animate-bounce">
+<span class="material-symbols-outlined text-[18px]" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-bold text-label-bold">2 Ingredients Identified</span>
+</div>
+<!-- Main Controls Row -->
+<div class="flex items-center justify-between w-full">
+<!-- Gallery Preview -->
+<div class="w-14 h-14 rounded-xl border-2 border-white/50 overflow-hidden active:scale-95 transition-all">
+<img alt="Gallery preview" class="w-full h-full object-cover" data-alt="A macro shot of vibrant green vegetables and fresh organic produce, captured in a clean and minimal kitchen lighting. The style is professional food photography, focusing on texture and natural colors with a bright, high-key atmosphere that matches the app's fresh branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM9p_bR069qEmHb05ULKaXskohiXQYx5b0ZM-EGEQTDFoHj-AQt9mEx8kPAUIrGQe90dmKluWFXgn8xgFBi4wiu6p6CJSp4-z-kY97hEoJVbncTsBXgOBukgNPTTQXDOBZevv2HDV7NF5XAEPXvKJZvewtiYCWFX8Iq4H6tnzJwU532Eb3dt600hnqCB-3TPn0qvNzpWpkhey5lO4TBVIpMcGIoJFE_nnS5koXCKbB3GN_K-FZXrEhUZn6q_kpuvEK26bG7PKVmSkI"/>
+</div>
+<!-- Capture Button -->
+<button class="group relative flex items-center justify-center">
+<div class="absolute inset-0 bg-primary-container/20 rounded-full scale-125 animate-ping"></div>
+<div class="w-20 h-20 bg-white rounded-full flex items-center justify-center p-2 shadow-2xl active:scale-90 transition-transform">
+<div class="w-full h-full border-4 border-on-background rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-background text-[32px]" data-icon="photo_camera">photo_camera</span>
+</div>
+</div>
+</button>
+<!-- Add Manually -->
+<button class="flex flex-col items-center gap-1 active:scale-95 transition-all" onclick="showManualInput()">
+<div class="w-14 h-14 glass-panel rounded-full flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="keyboard">keyboard</span>
+</div>
+<span class="text-white font-label-sm text-[10px] uppercase tracking-wider">Manual</span>
+</button>
+</div>
+</div>
+</div>
+<!-- AI Suggestion Toast (Glassmorphism Modal Pattern) -->
+<div class="fixed top-24 left-margin-mobile right-margin-mobile glass-panel p-md rounded-xl transform translate-y-[-200%] transition-transform duration-500 z-50" id="ai-toast">
+<div class="flex items-start gap-md">
+<div class="bg-secondary-container p-xs rounded-lg">
+<span class="material-symbols-outlined text-white" data-icon="temp_preferences_custom" data-weight="fill">temp_preferences_custom</span>
+</div>
+<div>
+<h3 class="text-white font-title-md text-title-md">Smart Suggestion</h3>
+<p class="text-white/80 font-body-md text-body-md">Looks like you're making a salad. Want to add cucumbers too?</p>
+</div>
+</div>
+</div>
+<script>
+        // Micro-interaction: Show AI toast after 2 seconds
+        setTimeout(() => {
+            const toast = document.getElementById('ai-toast');
+            toast.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                toast.style.transform = 'translateY(-200%)';
+            }, 5000);
+        }, 2000);
+
+        // Simple capture effect
+        document.querySelector('button.group').addEventListener('click', () => {
+            const overlay = document.createElement('div');
+            overlay.className = 'fixed inset-0 bg-white z-[100] transition-opacity duration-150';
+            document.body.appendChild(overlay);
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                setTimeout(() => overlay.remove(), 150);
+            }, 50);
+        });
+
+        function showManualInput() {
+            alert("Switching to manual entry mode...");
+        }
+    </script>
+</body></html>
